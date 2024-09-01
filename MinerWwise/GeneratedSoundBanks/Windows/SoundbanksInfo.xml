@@ -1,103 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SoundBanksInfo Platform="Windows" BasePlatform="Windows" SchemaVersion="12" SoundbankVersion="135">
+<SoundBanksInfo Platform="Windows" BasePlatform="Windows" SchemaVersion="16" SoundBankVersion="150">
 	<RootPaths>
-		<ProjectRoot>E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\</ProjectRoot>
-		<SourceFilesRoot>E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\</SourceFilesRoot>
-		<SoundBanksRoot>E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\GeneratedSoundBanks\Windows\</SoundBanksRoot>
+		<ProjectRoot>../..</ProjectRoot>
+		<SourceFilesRoot>../../.cache/Windows</SourceFilesRoot>
+		<SoundBanksRoot>.</SoundBanksRoot>
 		<ExternalSourcesInputFile></ExternalSourcesInputFile>
-		<ExternalSourcesOutputRoot>E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\GeneratedSoundBanks\Windows</ExternalSourcesOutputRoot>
+		<ExternalSourcesOutputRoot>.</ExternalSourcesOutputRoot>
 	</RootPaths>
 	<DialogueEvents/>
-	<StreamedFiles/>
-	<MediaFilesNotInAnyBank/>
 	<SoundBanks>
-		<SoundBank Id="638671505" Language="SFX" Hash="1924587721">
-			<ObjectPath>\SoundBanks\Default Work Unit\DiggerBank</ObjectPath>
+		<SoundBank Id="638671505" Type="User" Language="SFX" Hash="{717EC51A-99C6-02C4-3801-7577A51CF9E6}">
 			<ShortName>DiggerBank</ShortName>
 			<Path>DiggerBank.bnk</Path>
-			<IncludedEvents>
-				<Event Id="1375840419" Name="Play_Backblast" ObjectPath="\Events\Default Work Unit\Play_Backblast"/>
-				<Event Id="2063165418" Name="Play_Beep" ObjectPath="\Events\Default Work Unit\Play_Beep"/>
-				<Event Id="145184946" Name="Play_CrackHammer" ObjectPath="\Events\Default Work Unit\Play_CrackHammer"/>
-				<Event Id="439788023" Name="Play_Crush" ObjectPath="\Events\Default Work Unit\Play_Crush"/>
-				<Event Id="621738565" Name="Play_DrillCharge" ObjectPath="\Events\Default Work Unit\Play_DrillCharge"/>
-				<Event Id="3137130808" Name="Play_DrillCharging" ObjectPath="\Events\Default Work Unit\Play_DrillCharging"/>
-				<Event Id="3610964375" Name="Play_Explosive" ObjectPath="\Events\Default Work Unit\Play_Explosive"/>
-				<Event Id="2785418078" Name="Play_MinerHit" ObjectPath="\Events\Default Work Unit\Play_MinerHit"/>
-				<Event Id="1329372271" Name="Play_MinerSelect" ObjectPath="\Events\Default Work Unit\Play_MinerSelect"/>
-				<Event Id="4138094083" Name="Play_MinerSwing" ObjectPath="\Events\Default Work Unit\Play_MinerSwing"/>
-				<Event Id="831403053" Name="Play_ToTheStars" ObjectPath="\Events\Default Work Unit\Play_ToTheStars"/>
-			</IncludedEvents>
-			<IncludedMemoryFiles>
-				<File Id="5013187" Language="SFX">
-					<ShortName>338996033.wav</ShortName>
-					<Path>SFX\338996033_05842A19.wem</Path>
+			<Media>
+				<File Id="47268378" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Beep.wav</ShortName>
+					<CachePath>SFX/Beep_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="56209296" Language="SFX">
+				<File Id="56209296" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>MinerSelect.wav</ShortName>
-					<Path>SFX\MinerSelect_05842A19.wem</Path>
+					<CachePath>SFX/MinerSelect_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="273473450" Language="SFX">
-					<ShortName>174201832.wav</ShortName>
-					<Path>SFX\174201832_05842A19.wem</Path>
+				<File Id="133972697" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>DrillCharge.wav</ShortName>
+					<CachePath>SFX/DrillCharge_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="288571524" Language="SFX">
-					<ShortName>941876801.wav</ShortName>
-					<Path>SFX\941876801_05842A19.wem</Path>
+				<File Id="265336749" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>MinerSwing2.wav</ShortName>
+					<CachePath>SFX/MinerSwing2_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="384590695" Language="SFX">
-					<ShortName>734590529.wav</ShortName>
-					<Path>SFX\734590529_05842A19.wem</Path>
+				<File Id="323328615" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Crush.wav</ShortName>
+					<CachePath>SFX/Crush_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="428859829" Language="SFX">
-					<ShortName>560220192.wav</ShortName>
-					<Path>SFX\560220192_05842A19.wem</Path>
+				<File Id="513521268" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>MinerSwing3.wav</ShortName>
+					<CachePath>SFX/MinerSwing3_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="446607293" Language="SFX">
-					<ShortName>33834541.wav</ShortName>
-					<Path>SFX\33834541_05842A19.wem</Path>
-				</File>
-				<File Id="626094313" Language="SFX">
+				<File Id="626094313" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>MinerHit3.wav</ShortName>
-					<Path>SFX\MinerHit3_05842A19.wem</Path>
+					<CachePath>SFX/MinerHit3_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="650431704" Language="SFX">
+				<File Id="650431704" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>MinerHit2.wav</ShortName>
-					<Path>SFX\MinerHit2_05842A19.wem</Path>
+					<CachePath>SFX/MinerHit2_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="708573323" Language="SFX">
+				<File Id="660567859" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>MinerSwing1.wav</ShortName>
+					<CachePath>SFX/MinerSwing1_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="663705655" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>ToTheStars.wav</ShortName>
+					<CachePath>SFX/ToTheStars_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="708573323" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>ToTheStarsGun1.wav</ShortName>
-					<Path>SFX\ToTheStarsGun1_05842A19.wem</Path>
+					<CachePath>SFX/ToTheStarsGun1_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="734909237" Language="SFX">
-					<ShortName>745081522.wav</ShortName>
-					<Path>SFX\745081522_05842A19.wem</Path>
+				<File Id="715987933" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Backblast.wav</ShortName>
+					<CachePath>SFX/Backblast_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="753666289" Language="SFX">
+				<File Id="753666289" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>MinerHit.wav</ShortName>
-					<Path>SFX\MinerHit_05842A19.wem</Path>
+					<CachePath>SFX/MinerHit_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="892933936" Language="SFX">
+				<File Id="778902572" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>DrillCharging.wav</ShortName>
+					<CachePath>SFX/DrillCharging_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="892933936" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>ToTheStarsGun2.wav</ShortName>
-					<Path>SFX\ToTheStarsGun2_05842A19.wem</Path>
+					<CachePath>SFX/ToTheStarsGun2_EDCD4836.wem</CachePath>
 				</File>
-				<File Id="958932328" Language="SFX">
-					<ShortName>521613536.wav</ShortName>
-					<Path>SFX\521613536_05842A19.wem</Path>
-				</File>
-				<File Id="1069166790" Language="SFX">
-					<ShortName>57145588.wav</ShortName>
-					<Path>SFX\57145588_05842A19.wem</Path>
-				</File>
-			</IncludedMemoryFiles>
+			</Media>
+			<Events>
+				<Event Id="1375840419" Name="Play_Backblast">
+					<MediaRefs>
+						<MediaRef Id="715987933"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2063165418" Name="Play_Beep">
+					<MediaRefs>
+						<MediaRef Id="47268378"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="145184946" Name="Play_CrackHammer">
+					<MediaRefs>
+						<MediaRef Id="133972697"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="439788023" Name="Play_Crush">
+					<MediaRefs>
+						<MediaRef Id="323328615"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="621738565" Name="Play_DrillCharge">
+					<MediaRefs>
+						<MediaRef Id="133972697"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3137130808" Name="Play_DrillCharging">
+					<MediaRefs>
+						<MediaRef Id="778902572"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3610964375" Name="Play_Explosive">
+					<MediaRefs>
+						<MediaRef Id="663705655"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2785418078" Name="Play_MinerHit">
+					<MediaRefs>
+						<MediaRef Id="626094313"/>
+						<MediaRef Id="650431704"/>
+						<MediaRef Id="753666289"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1329372271" Name="Play_MinerSelect">
+					<MediaRefs>
+						<MediaRef Id="56209296"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4138094083" Name="Play_MinerSwing">
+					<MediaRefs>
+						<MediaRef Id="265336749"/>
+						<MediaRef Id="513521268"/>
+						<MediaRef Id="660567859"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="831403053" Name="Play_ToTheStars">
+					<MediaRefs>
+						<MediaRef Id="663705655"/>
+					</MediaRefs>
+				</Event>
+			</Events>
 			<GameParameters>
-				<GameParameter Id="3673881719" Name="Volume_SFX" ObjectPath="\Game Parameters\Default Work Unit\Volume_SFX"/>
+				<GameParameter Id="3673881719" Name="Volume_SFX"/>
 			</GameParameters>
 		</SoundBank>
-		<SoundBank Id="1355168291" Language="SFX" Hash="1799594306">
-			<ObjectPath>Init</ObjectPath>
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{7B837B6D-4F75-D7F9-FC5E-522B3A465C1E}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
+			<Plugins>
+				<AudioDevices>
+					<Plugin Id="2317455096" Name="No_Output" LibName="No Output" LibId="11862023"/>
+					<Plugin Id="3859886410" Name="System" LibName="System" LibId="11403271"/>
+				</AudioDevices>
+			</Plugins>
+			<Busses>
+				<Bus Id="3803692087" Name="Master Audio Bus"/>
+			</Busses>
+			<GameParameters>
+				<GameParameter Id="3673881719" Name="Volume_SFX"/>
+			</GameParameters>
 		</SoundBank>
 	</SoundBanks>
+	<FileHash>{6233D323-E53A-A27F-4CCA-BDF0C1C4F728}</FileHash>
 </SoundBanksInfo>

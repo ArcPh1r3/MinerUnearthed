@@ -17,6 +17,7 @@ namespace EntityStates.Digger
         public static float baseEarlyExit = 0.4f;
         public int swingIndex;
 
+        private float lastUpdateTime;
         private bool firstSwing = true; //hacky fix for shuriken
         private bool isSlash;
         private float earlyExitDuration;
@@ -35,7 +36,7 @@ namespace EntityStates.Digger
         public override void OnEnter()
         {
             base.OnEnter();
-
+            lastUpdateTime = Time.time;
             //Shuriken fix
             if (!firstSwing && base.skillLocator && base.skillLocator.primary)  //Hardcoded to be primary since activatorSkillSlot nullrefs
             {
@@ -140,8 +141,9 @@ namespace EntityStates.Digger
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-
-            this.hitPauseTimer -= Time.fixedDeltaTime;
+            float deltaTime = Time.time - lastUpdateTime;
+            lastUpdateTime = Time.time;
+            this.hitPauseTimer -= deltaTime;
 
             if (this.hitPauseTimer <= 0f && this.inHitPause)
             {
@@ -151,7 +153,7 @@ namespace EntityStates.Digger
 
             if (!this.inHitPause)
             {
-                this.stopwatch += Time.fixedDeltaTime;
+                this.stopwatch += deltaTime;
             }
             else
             {

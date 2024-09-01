@@ -32,6 +32,8 @@ namespace EntityStates.Digger
         private int buffCounter;
         private float[] secretTimers = new float[6];
 
+        private float lastUpdateTime;
+
         public static event Action<float> rallypoint = delegate { };
         public static event Action<Run> SecretAchieved = delegate { };
         public static event Action<bool> JunkieAchieved = delegate { };
@@ -42,6 +44,7 @@ namespace EntityStates.Digger
         public override void OnEnter()
         {
             base.OnEnter();
+            lastUpdateTime = Time.time;
             this.isMainSkin = false;
             this.animator = base.GetModelAnimator();
             this.adrenalineGainBuffer = 0.3f;
@@ -113,14 +116,16 @@ namespace EntityStates.Digger
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            float deltaTime = Time.time - lastUpdateTime;
+            lastUpdateTime = Time.time;
 
-            this.adrenalineGainBuffer -= Time.fixedDeltaTime;
+            this.adrenalineGainBuffer -= deltaTime;
             if (this.adrenalineGainBuffer <= 0 && NetworkServer.active) this.UpdatePassiveBuff();
             else this.buffCounter = base.GetBuffCount(DiggerPlugin.Buffs.goldRushBuff);
 
             if (this.animator)
             {
-                this.adrenalineSmooth = Mathf.Lerp(this.adrenalineSmooth, this.buffCounter, 1.5f * Time.fixedDeltaTime);
+                this.adrenalineSmooth = Mathf.Lerp(this.adrenalineSmooth, this.buffCounter, 1.5f * deltaTime);
                 this.animator.SetFloat("adrenaline", Util.Remap(this.adrenalineSmooth, 0, this.adrenalineCap, 0, 1));
             }
 

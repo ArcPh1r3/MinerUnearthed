@@ -1,5 +1,6 @@
 ﻿using EntityStates;
 using KinematicCharacterController;
+using Modules;
 using R2API;
 using R2API.Utils;
 using RoR2;
@@ -150,7 +151,7 @@ namespace DiggerPlugin {
         {
             Modules.Skills.CreateSkillFamilies(gob, 1 | 2);
 
-            ContentAddition.AddEntityState<EntityStates.Direseeker.ChargeUltraFireball>(out bool _);
+            ContentPacks.entityStates.Add(typeof(EntityStates.Direseeker.ChargeUltraFireball));
 
             SkillDef mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
             mySkillDef.activationState = new SerializableEntityStateType(typeof(EntityStates.Direseeker.ChargeUltraFireball));
@@ -170,8 +171,6 @@ namespace DiggerPlugin {
             mySkillDef.stockToConsume = 1;
 
             Modules.Skills.AddPrimarySkills(gob, mySkillDef);
-
-            ContentAddition.AddEntityState<EntityStates.LemurianBruiserMonster.Flamebreath>(out bool _);
 
             SkillDef mySkillDef2 = ScriptableObject.CreateInstance<SkillDef>();
             mySkillDef2.activationState = new SerializableEntityStateType(typeof(EntityStates.LemurianBruiserMonster.Flamebreath));

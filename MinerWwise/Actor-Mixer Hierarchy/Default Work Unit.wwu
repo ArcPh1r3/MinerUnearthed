@@ -1,39 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{A609B82B-58F7-4374-88BA-87741E6EA674}" SchemaVersion="97">
+<WwiseDocument Type="WorkUnit" ID="{A609B82B-58F7-4374-88BA-87741E6EA674}" SchemaVersion="119">
 	<AudioObjects>
 		<WorkUnit Name="Default Work Unit" ID="{A609B82B-58F7-4374-88BA-87741E6EA674}" PersistMode="Standalone">
 			<ChildrenList>
 				<ActorMixer Name="Sfx Mixxer" ID="{89D2722D-38CF-4E71-A5B0-767A947B6FF7}" ShortID="198364325">
 					<PropertyList>
 						<Property Name="3DSpatialization" Type="int16" Value="1"/>
-						<Property Name="Volume" Type="Real64">
-							<RTPCList>
-								<RTPC Name="" ID="{57E8D94D-C7DC-4904-B77F-74E7188D797A}" ShortID="53078408">
-									<ReferenceList>
-										<Reference Name="ControlInput">
-											<ObjectRef Name="Volume_SFX" ID="{B2C50042-6982-49DE-A1B9-4FE58A04374E}" WorkUnitID="{29FA5060-A408-449F-8E57-AB23AAB85833}"/>
-										</Reference>
-									</ReferenceList>
-									<Curve Name="" ID="{11E42266-94A1-4A11-B71E-DC44AE4CE4C5}">
-										<PropertyList>
-											<Property Name="Flags" Type="int32" Value="3"/>
-										</PropertyList>
-										<PointList>
-											<Point>
-												<XPos>0</XPos>
-												<YPos>-200</YPos>
-												<Flags>5</Flags>
-											</Point>
-											<Point>
-												<XPos>100</XPos>
-												<YPos>0</YPos>
-												<Flags>37</Flags>
-											</Point>
-										</PointList>
-									</Curve>
-								</RTPC>
-							</RTPCList>
-						</Property>
 					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Attenuation">
@@ -103,9 +75,16 @@
 										<MediaID ID="1069166790"/>
 									</MediaIDList>
 								</AudioFileSource>
+								<AudioFileSource Name="Beep" ID="{3775598F-6FE6-40A8-8E37-135EF4035C1E}">
+									<Language>SFX</Language>
+									<AudioFile>Beep.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="47268378"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="57145588" ID="{80D7356A-EEA1-4959-B8CC-EAA73EDECF9C}" Platform="Linked"/>
+								<ActiveSource Name="Beep" ID="{3775598F-6FE6-40A8-8E37-135EF4035C1E}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="Backblast" ID="{378F5ECC-813A-46D2-86B8-F6EC08917602}" ShortID="359190729">
@@ -137,9 +116,16 @@
 										<MediaID ID="958932328"/>
 									</MediaIDList>
 								</AudioFileSource>
+								<AudioFileSource Name="Backblast" ID="{2DFC1A9E-9D6F-4F8A-9409-2D45A75B7F94}">
+									<Language>SFX</Language>
+									<AudioFile>Backblast.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="715987933"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="521613536" ID="{9B536E60-04B0-4009-8408-D1A625A0B8EF}" Platform="Linked"/>
+								<ActiveSource Name="Backblast" ID="{2DFC1A9E-9D6F-4F8A-9409-2D45A75B7F94}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="Crush" ID="{986E5C92-0AEA-4BD0-910F-264F94C96DC8}" ShortID="951338908">
@@ -166,38 +152,16 @@
 										<MediaID ID="428859829"/>
 									</MediaIDList>
 								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="560220192" ID="{02565753-C1B6-4D20-AEF2-318B5247589C}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="MinerSelect" ID="{74F8D09D-5AA6-45ED-9FC6-A1354D3D7A39}" ShortID="355936260">
-							<PropertyList>
-								<Property Name="Volume" Type="Real64">
-									<ValueList>
-										<Value>-6</Value>
-									</ValueList>
-								</Property>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{F482C359-66A9-475A-AD76-FF8527596777}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D9EE820B-274D-4134-ADA8-E945A57FB9E5}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="MinerSelect" ID="{668C7DE8-AF10-493D-858D-E82287E5F34F}">
+								<AudioFileSource Name="Crush" ID="{04A0261F-E008-4985-9150-4ACEDCC28594}">
 									<Language>SFX</Language>
-									<AudioFile>MinerSelect.wav</AudioFile>
+									<AudioFile>Crush.wav</AudioFile>
 									<MediaIDList>
-										<MediaID ID="56209296"/>
+										<MediaID ID="323328615"/>
 									</MediaIDList>
 								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="MinerSelect" ID="{668C7DE8-AF10-493D-858D-E82287E5F34F}" Platform="Linked"/>
+								<ActiveSource Name="Crush" ID="{04A0261F-E008-4985-9150-4ACEDCC28594}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<RandomSequenceContainer Name="MinerSwing" ID="{74AF12DC-F7BE-402C-9565-71024D1D8850}" ShortID="218301531">
@@ -239,9 +203,16 @@
 												<MediaID ID="446607293"/>
 											</MediaIDList>
 										</AudioFileSource>
+										<AudioFileSource Name="MinerSwing1" ID="{0EE406A2-DE58-4A5A-BD54-232439100AF6}">
+											<Language>SFX</Language>
+											<AudioFile>MinerSwing1.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="660567859"/>
+											</MediaIDList>
+										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="33834541" ID="{2FFF1B90-B8B6-4468-A4CC-17FF646A5FA9}" Platform="Linked"/>
+										<ActiveSource Name="MinerSwing1" ID="{0EE406A2-DE58-4A5A-BD54-232439100AF6}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="Swing2" ID="{F7FE3065-AC8F-42BF-8170-0DAEA0BFD9D4}" ShortID="113137660">
@@ -261,9 +232,16 @@
 												<MediaID ID="273473450"/>
 											</MediaIDList>
 										</AudioFileSource>
+										<AudioFileSource Name="MinerSwing2" ID="{278BF502-4392-471B-A331-2C934E33DCA2}">
+											<Language>SFX</Language>
+											<AudioFile>MinerSwing2.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="265336749"/>
+											</MediaIDList>
+										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="174201832" ID="{4FF7927A-B945-4B11-8D05-15F3E5D69AAB}" Platform="Linked"/>
+										<ActiveSource Name="MinerSwing2" ID="{278BF502-4392-471B-A331-2C934E33DCA2}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="Swing3" ID="{91127775-A66A-4347-B59B-94D7062DD8A3}" ShortID="245384782">
@@ -283,9 +261,16 @@
 												<MediaID ID="5013187"/>
 											</MediaIDList>
 										</AudioFileSource>
+										<AudioFileSource Name="MinerSwing3" ID="{8EE3C933-BEA1-46C5-ADB2-28FC8CE8D7BE}">
+											<Language>SFX</Language>
+											<AudioFile>MinerSwing3.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="513521268"/>
+											</MediaIDList>
+										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="338996033" ID="{B0C146D2-BFB1-4FAC-9C33-4A2EBD13D38F}" Platform="Linked"/>
+										<ActiveSource Name="MinerSwing3" ID="{8EE3C933-BEA1-46C5-ADB2-28FC8CE8D7BE}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
@@ -443,9 +428,16 @@
 										<MediaID ID="288571524"/>
 									</MediaIDList>
 								</AudioFileSource>
+								<AudioFileSource Name="DrillCharging" ID="{D63F2C8B-7859-4941-99E4-87E5F6A3FF47}">
+									<Language>SFX</Language>
+									<AudioFile>DrillCharging.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="778902572"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="941876801" ID="{E7F783EB-F299-4429-8052-1E9B58973907}" Platform="Linked"/>
+								<ActiveSource Name="DrillCharging" ID="{D63F2C8B-7859-4941-99E4-87E5F6A3FF47}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<RandomSequenceContainer Name="ToTheStarsButGunshotsOrSomething" ID="{F86D1A09-BDB6-496E-9485-27C224C5700C}" ShortID="1048187322">
@@ -536,9 +528,16 @@
 										<MediaID ID="734909237"/>
 									</MediaIDList>
 								</AudioFileSource>
+								<AudioFileSource Name="DrillCharge" ID="{95610277-0238-46A0-9D6E-598A0FA32203}">
+									<Language>SFX</Language>
+									<AudioFile>DrillCharge.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="133972697"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="745081522" ID="{27D46F26-7B58-4E75-8D5C-B375AFF1A526}" Platform="Linked"/>
+								<ActiveSource Name="DrillCharge" ID="{95610277-0238-46A0-9D6E-598A0FA32203}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="ToTheStars" ID="{18AF354D-7C4A-4521-ACBC-3167A647B7ED}" ShortID="519226071">
@@ -565,12 +564,87 @@
 										<MediaID ID="384590695"/>
 									</MediaIDList>
 								</AudioFileSource>
+								<AudioFileSource Name="ToTheStars" ID="{EB9F635B-7E60-45C1-8B52-829118E0638E}">
+									<Language>SFX</Language>
+									<AudioFile>ToTheStars.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="663705655"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="734590529" ID="{9A9606DA-440B-4377-BF39-D21881CB927B}" Platform="Linked"/>
+								<ActiveSource Name="ToTheStars" ID="{EB9F635B-7E60-45C1-8B52-829118E0638E}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="MinerSelect" ID="{5C9982B0-747D-4F7E-8807-E894C28F7D07}" ShortID="648885166">
+							<PropertyList>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-6</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{F482C359-66A9-475A-AD76-FF8527596777}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D9EE820B-274D-4134-ADA8-E945A57FB9E5}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="MinerSelect" ID="{C796B640-71D8-47A4-B49C-26631EE7D2FF}">
+									<Language>SFX</Language>
+									<AudioFile>MinerSelect.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="56209296"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="MinerSelect" ID="{C796B640-71D8-47A4-B49C-26631EE7D2FF}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
+					<ObjectLists>
+						<ObjectList Name="RTPC">
+							<Reference>
+								<Local>
+									<RTPC Name="" ID="{57E8D94D-C7DC-4904-B77F-74E7188D797A}" ShortID="53078408">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Volume_SFX" ID="{B2C50042-6982-49DE-A1B9-4FE58A04374E}" WorkUnitID="{29FA5060-A408-449F-8E57-AB23AAB85833}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{11E42266-94A1-4A11-B71E-DC44AE4CE4C5}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-200</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>0</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</Local>
+							</Reference>
+						</ObjectList>
+					</ObjectLists>
 				</ActorMixer>
 			</ChildrenList>
 		</WorkUnit>

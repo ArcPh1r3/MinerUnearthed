@@ -15,19 +15,19 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	3673881719	Volume_SFX			\Default Work Unit\Volume_SFX	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	5013187	Swing3	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\338996033_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSwing\Swing3		6583
-	56209296	MinerSelect	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerSelect_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSelect		24520
-	273473450	Swing2	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\174201832_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSwing\Swing2		7090
-	288571524	DrillCharging	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\941876801_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\DrillCharging		12234
-	384590695	ToTheStars	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\734590529_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\ToTheStars		43249
-	428859829	Crush	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\560220192_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\Crush		6273
-	446607293	Swing1	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\33834541_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSwing\Swing1		6242
-	626094313	MinerHit3	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerHit3_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerHit\MinerHit3		5707
-	650431704	MinerHit2	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerHit2_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerHit\MinerHit2		4192
-	708573323	614666773	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\ToTheStarsGun1_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\ToTheStarsButGunshotsOrSomething\614666773		8596
-	734909237	DrillCharge	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\745081522_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\DrillCharge		14941
-	753666289	MinerHit	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerHit_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerHit\MinerHit		6246
-	892933936	646778860	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\ToTheStarsGun2_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\ToTheStarsButGunshotsOrSomething\646778860		6211
-	958932328	Backblast	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\521613536_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\Backblast		7560
-	1069166790	Beep	E:\Abbas's stuff VII I think\1337 haxx\ror2lol\Chikara ga minegitte kuru\MinerUnearthed\MinerWwise\.cache\Windows\SFX\57145588_05842A19.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\Beep		1969
+	47268378	Beep	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\Beep_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\Beep		1993
+	56209296	MinerSelect	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerSelect_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSelect		24544
+	133972697	DrillCharge	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\DrillCharge_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\DrillCharge		14965
+	265336749	Swing2	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerSwing2_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSwing\Swing2		5305
+	323328615	Crush	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\Crush_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\Crush		6297
+	513521268	Swing3	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerSwing3_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSwing\Swing3		5412
+	626094313	MinerHit3	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerHit3_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerHit\MinerHit3		5731
+	650431704	MinerHit2	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerHit2_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerHit\MinerHit2		4216
+	660567859	Swing1	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerSwing1_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerSwing\Swing1		5059
+	663705655	ToTheStars	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\ToTheStars_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\ToTheStars		43273
+	708573323	614666773	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\ToTheStarsGun1_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\ToTheStarsButGunshotsOrSomething\614666773		8620
+	715987933	Backblast	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\Backblast_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\Backblast		7584
+	753666289	MinerHit	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\MinerHit_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\MinerHit\MinerHit		6270
+	778902572	DrillCharging	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\DrillCharging_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\DrillCharging		12258
+	892933936	646778860	D:\Projects\RoR2 Mods\MinerUnearthed\MinerWwise\.cache\Windows\SFX\ToTheStarsGun2_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\Sfx Mixxer\ToTheStarsButGunshotsOrSomething\646778860		6235
 

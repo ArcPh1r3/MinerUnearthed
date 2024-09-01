@@ -1,6 +1,7 @@
 ﻿using EntityStates;
 using RoR2;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
 namespace EntityStates.Digger
@@ -12,6 +13,10 @@ namespace EntityStates.Digger
         private float chargeDuration = 0.6f;
         private int charge = 0;
         private Vector3 left = new Vector3(0, 0, 1);
+
+        private float lastUpdateTime;
+        private float chargeTimer;
+        private const float chargeTickDuration = 1f / 60f;
 
         protected bool ShouldKeepChargingAuthority()
         {
@@ -29,38 +34,45 @@ namespace EntityStates.Digger
         public override void OnEnter()
         {
             base.OnEnter();
+            chargeTimer = 0f;
+            lastUpdateTime = Time.time;
             base.StartAimMode(0.6f, false);
 
             Transform modelTransform = base.GetModelTransform();
             if (modelTransform)
             {
-                TemporaryOverlay temporaryOverlay = modelTransform.gameObject.AddComponent<TemporaryOverlay>();
-                temporaryOverlay.duration = this.chargeDuration;
-                temporaryOverlay.animateShaderAlpha = true;
-                temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
-                temporaryOverlay.destroyComponentOnEnd = true;
-                temporaryOverlay.originalMaterial = LegacyResourcesAPI.Load<Material>("Materials/matOnFire");
-                temporaryOverlay.AddToCharacerModel(modelTransform.GetComponent<CharacterModel>());
+                CharacterModel cm = modelTransform.GetComponent<CharacterModel>();
+                if (cm)
+                {
+                    TemporaryOverlayInstance temporaryOverlay = TemporaryOverlayManager.AddOverlay(cm.gameObject);
+                    temporaryOverlay.duration = this.chargeDuration;
+                    temporaryOverlay.animateShaderAlpha = true;
+                    temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+                    temporaryOverlay.destroyComponentOnEnd = true;
+                    temporaryOverlay.originalMaterial = LegacyResourcesAPI.Load<Material>("Materials/matOnFire");
+                    temporaryOverlay.AddToCharacterModel(cm);
+                    temporaryOverlay.Start();
+                }
+
+                Ray aimRay = base.GetAimRay();
+                if (base.isAuthority)
+                {
+                    Vector3 direct = aimRay.direction;
+
+                    Vector2 move = new Vector2(characterMotor.moveDirection.x, characterMotor.moveDirection.z);
+                    Vector2 aim = new Vector2(aimRay.direction.x, aimRay.direction.z);
+                    float forward = Vector2.Dot(move, aim.normalized);
+                    Vector2 aimO = new Vector2(aimRay.direction.z, -1 * aimRay.direction.x);
+                    float right = Vector2.Dot(move, aimO.normalized);
+
+                    Quaternion major = Quaternion.FromToRotation(left, direct);
+                    chargeInstance = Object.Instantiate<GameObject>(chargePrefab, aimRay.origin, transform.rotation * major);
+                    chargeInstance.transform.localScale *= 0.0125f;
+                }
+
+                base.PlayAnimation("Gesture, Override", "DrillChargeStart");
+                Util.PlaySound(DiggerPlugin.Sounds.DrillChargeStart, base.gameObject);
             }
-
-            Ray aimRay = base.GetAimRay();
-            if (base.isAuthority)
-            {
-                Vector3 direct = aimRay.direction;
-
-                Vector2 move = new Vector2(characterMotor.moveDirection.x, characterMotor.moveDirection.z);
-                Vector2 aim = new Vector2(aimRay.direction.x, aimRay.direction.z);
-                float forward = Vector2.Dot(move, aim.normalized);
-                Vector2 aimO = new Vector2(aimRay.direction.z, -1 * aimRay.direction.x);
-                float right = Vector2.Dot(move, aimO.normalized);
-
-                Quaternion major = Quaternion.FromToRotation(left, direct);
-                chargeInstance = Object.Instantiate<GameObject>(chargePrefab, aimRay.origin, transform.rotation * major);
-                chargeInstance.transform.localScale *= 0.0125f;
-            }
-
-            base.PlayAnimation("Gesture, Override", "DrillChargeStart");
-            Util.PlaySound(DiggerPlugin.Sounds.DrillChargeStart, base.gameObject);
         }
 
         public override void OnExit()
@@ -78,6 +90,10 @@ namespace EntityStates.Digger
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+
+            float deltaTime = Time.time - lastUpdateTime;
+            lastUpdateTime = Time.time;
+
             if (!ShouldKeepChargingAuthority())
             {
                 outer.SetNextState(GetNextStateAuthority());
@@ -89,7 +105,12 @@ namespace EntityStates.Digger
             chargeInstance.transform.rotation = transform.rotation * major;
             chargeInstance.transform.position = aimRay.origin;
 
-            charge++;
+            if (chargeTimer <= 0f)
+            {
+                charge++;
+                chargeTimer += chargeTickDuration;
+            }
+            chargeTimer -= deltaTime;
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
@@ -105,8 +126,12 @@ namespace EntityStates.Digger
         public static float styleCoefficient = 0.4f;
 
         private float duration;
-        public GameObject explodePrefab = LegacyResourcesAPI.Load<GameObject>("prefabs/effects/omnieffect/OmniExplosionVFX");
+        public GameObject explodePrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/OmniExplosionVFX.prefab").WaitForCompletion();
         private EffectData effectData;
+
+        private float lastUpdateTime;
+        private float frameTimer;
+        private const float frameDuration = 1f / 60f;
 
         private int frameCounter = 0;
         public int charged;
@@ -117,6 +142,8 @@ namespace EntityStates.Digger
         public override void OnEnter()
         {
             base.OnEnter();
+            lastUpdateTime = Time.time;
+            frameTimer = 0f;
             this.duration = this.baseDuration;
             Ray aimRay = base.GetAimRay();
             //this.styleComponent = base.GetComponent<StyleSystem.StyleComponent>();
@@ -127,13 +154,18 @@ namespace EntityStates.Digger
             Transform modelTransform = base.GetModelTransform();
             if (modelTransform)
             {
-                TemporaryOverlay temporaryOverlay = modelTransform.gameObject.AddComponent<TemporaryOverlay>();
-                temporaryOverlay.duration = this.duration;
-                temporaryOverlay.animateShaderAlpha = true;
-                temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 15f, 1f, 0f);
-                temporaryOverlay.destroyComponentOnEnd = true;
-                temporaryOverlay.originalMaterial = LegacyResourcesAPI.Load<Material>("Materials/matOnFire");
-                temporaryOverlay.AddToCharacerModel(modelTransform.GetComponent<CharacterModel>());
+                CharacterModel cm = modelTransform.GetComponent<CharacterModel>();
+                if (cm)
+                {
+                    TemporaryOverlayInstance temporaryOverlay = TemporaryOverlayManager.AddOverlay(cm.gameObject);
+                    temporaryOverlay.duration = this.duration;
+                    temporaryOverlay.animateShaderAlpha = true;
+                    temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 15f, 1f, 0f);
+                    temporaryOverlay.destroyComponentOnEnd = true;
+                    temporaryOverlay.originalMaterial = LegacyResourcesAPI.Load<Material>("Materials/matOnFire");
+                    temporaryOverlay.AddToCharacterModel(cm);
+                    temporaryOverlay.Start();
+                }
             }
 
             //bool flag = false;
@@ -215,6 +247,8 @@ namespace EntityStates.Digger
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            float deltaTime = Time.time - lastUpdateTime;
+            lastUpdateTime = Time.time;
 
             if (base.isAuthority)
             {
@@ -242,7 +276,12 @@ namespace EntityStates.Digger
                     EffectManager.SpawnEffect(this.explodePrefab, effectData, false);
                 }
 
-                this.frameCounter++;
+                if (frameTimer <= 0f)
+                {
+                    this.frameCounter++;
+                    frameTimer += frameDuration;
+                }
+                frameTimer -= deltaTime;
             }
         }
 

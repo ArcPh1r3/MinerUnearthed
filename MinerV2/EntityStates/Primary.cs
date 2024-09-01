@@ -27,9 +27,12 @@ namespace EntityStates.Digger
         private BaseState.HitStopCachedState hitStopCachedState;
         //private StyleSystem.StyleComponent styleComponent;
 
+        private float lastUpdateTime;
+
         public override void OnEnter()
         {
             base.OnEnter();
+            lastUpdateTime = Time.time;
             this.duration = this.baseDuration / this.attackSpeedStat;
             this.hasFired = false;
             this.animator = base.GetModelAnimator();
@@ -173,7 +176,10 @@ namespace EntityStates.Digger
         {
             base.FixedUpdate();
 
-            this.hitPauseTimer -= Time.fixedDeltaTime;
+            float deltaTime = Time.time - lastUpdateTime;
+            lastUpdateTime = Time.time;
+
+            this.hitPauseTimer -= deltaTime;
 
             if (this.hitPauseTimer <= 0f && this.inHitPause)
             {
@@ -183,7 +189,7 @@ namespace EntityStates.Digger
 
             if (!this.inHitPause)
             {
-                this.stopwatch += Time.fixedDeltaTime;
+                this.stopwatch += deltaTime;
             }
             else
             {

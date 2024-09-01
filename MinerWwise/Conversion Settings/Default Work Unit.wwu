@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{F482C359-66A9-475A-AD76-FF8527596777}" SchemaVersion="97">
+<WwiseDocument Type="WorkUnit" ID="{F482C359-66A9-475A-AD76-FF8527596777}" SchemaVersion="119">
 	<Conversions>
 		<WorkUnit Name="Default Work Unit" ID="{F482C359-66A9-475A-AD76-FF8527596777}" PersistMode="Standalone">
 			<ChildrenList>

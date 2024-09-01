@@ -19,11 +19,11 @@ namespace Modules {
             }
 
             //Material mat = UnityEngine.Object.Instantiate<Material>(Assets.commandoMat);
-            tempMat = Assets.mainAssetBundle.LoadAsset<Material>(materialName);
+            tempMat = DiggerPlugin.Assets.mainAssetBundle.LoadAsset<Material>(materialName);
 
             if (!tempMat) {
                 Debug.LogError("Failed to load material: " + materialName + " - Check to see that the name in your Unity project matches the one in this code");
-                return new Material(Assets.hotpoo);
+                return new Material(DiggerPlugin.Assets.hotpoo);
             }
 
             return tempMat.SetHotpooMaterial();
@@ -58,7 +58,7 @@ namespace Modules {
                 emissionColor = tempMat.GetColor("_EmissionColor");
             }
 
-            tempMat.shader = Assets.hotpoo;
+            tempMat.shader = DiggerPlugin.Assets.hotpoo;
 
             //apply values after shader is set
             tempMat.SetColor("_Color", tempMat.GetColor("_Color"));

@@ -20,8 +20,16 @@ using DiggerUnearthed.Module;
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 
-namespace DiggerPlugin {
-    [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
+namespace DiggerPlugin
+{
+    [BepInDependency(R2API.R2API.PluginGUID)]
+    [BepInDependency(R2API.PrefabAPI.PluginGUID)]
+    [BepInDependency(R2API.RecalculateStatsAPI.PluginGUID)]
+    [BepInDependency(R2API.DamageAPI.PluginGUID)]
+    [BepInDependency(R2API.UnlockableAPI.PluginGUID)]
+    [BepInDependency(R2API.LoadoutAPI.PluginGUID)]
+    [BepInDependency(R2API.SoundAPI.PluginGUID)]
+    [BepInDependency(R2API.DirectorAPI.PluginGUID)]
     [BepInDependency("com.rob.Aatrox", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.rob.Direseeker", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.DestroyedClone.AncientScepter", BepInDependency.DependencyFlags.SoftDependency)]
@@ -31,16 +39,7 @@ namespace DiggerPlugin {
     [BepInDependency("com.Skell.GoldenCoastPlus", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.TeamMoonstorm.Starstorm2", BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
-    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.10")]
-    [R2APISubmoduleDependency(new string[]
-    {
-        "PrefabAPI",
-        "LoadoutAPI",
-        "UnlockableAPI",
-        "DirectorAPI",
-        nameof(RecalculateStatsAPI),
-        nameof(DamageAPI)
-    })]
+    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.14")]
 
     public class DiggerPlugin : BaseUnityPlugin
     {
@@ -200,13 +199,14 @@ namespace DiggerPlugin {
                 classicItemsInstalled = true;
             }
 
-            FixItemDisplays();
+            //FixItemDisplays();
         }
 
-        [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
+        //Is this still needed?
+        /*[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private static void FixItemDisplays() {
             ItemAPI.DoNotAutoIDRSFor("MinerBody");
-        }
+        }*/
 
         private void LateSetup(HG.ReadOnlyArray<RoR2.ContentManagement.ReadOnlyContentPack> obj) {
             ItemDisplays.SetItemDisplays();
@@ -501,7 +501,7 @@ namespace DiggerPlugin {
             };
             characterModel.autoPopulateLightInfos = true;
             characterModel.invisibilityCount = 0;
-            characterModel.temporaryOverlays = new List<TemporaryOverlay>();
+            characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();
 
             characterModel.SetFieldValue("mainSkinnedMeshRenderer", characterModel.baseRendererInfos[0].renderer.gameObject.GetComponent<SkinnedMeshRenderer>());
 
@@ -668,7 +668,7 @@ namespace DiggerPlugin {
             };
             characterModel.autoPopulateLightInfos = true;
             characterModel.invisibilityCount = 0;
-            characterModel.temporaryOverlays = new List<TemporaryOverlay>();
+            characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();
 
             characterModel.SetFieldValue("mainSkinnedMeshRenderer", characterModel.baseRendererInfos[0].renderer.gameObject.GetComponent<SkinnedMeshRenderer>());
 
@@ -723,24 +723,26 @@ namespace DiggerPlugin {
             KinematicCharacterMotor kinematicCharacterMotor = characterBodyPrefab.GetComponent<KinematicCharacterMotor>();
             kinematicCharacterMotor.CharacterController = characterMotor;
             kinematicCharacterMotor.Capsule = capsuleCollider;
-            kinematicCharacterMotor.Rigidbody = rigidbody;
+            //kinematicCharacterMotor.Rigidbody = rigidbody;
 
-            kinematicCharacterMotor.DetectDiscreteCollisions = false;
+            //kinematicCharacterMotor.DetectDiscreteCollisions = false;
             kinematicCharacterMotor.GroundDetectionExtraDistance = 0f;
             kinematicCharacterMotor.MaxStepHeight = 0.2f;
             kinematicCharacterMotor.MinRequiredStepDepth = 0.1f;
             kinematicCharacterMotor.MaxStableSlopeAngle = 55f;
             kinematicCharacterMotor.MaxStableDistanceFromLedge = 0.5f;
-            kinematicCharacterMotor.PreventSnappingOnLedges = false;
+            //kinematicCharacterMotor.PreventSnappingOnLedges = false;
             kinematicCharacterMotor.MaxStableDenivelationAngle = 55f;
             kinematicCharacterMotor.RigidbodyInteractionType = RigidbodyInteractionType.None;
             kinematicCharacterMotor.PreserveAttachedRigidbodyMomentum = true;
             kinematicCharacterMotor.HasPlanarConstraint = false;
             kinematicCharacterMotor.PlanarConstraintAxis = Vector3.up;
             kinematicCharacterMotor.StepHandling = StepHandlingMethod.None;
-            kinematicCharacterMotor.LedgeHandling = true;
+            //kinematicCharacterMotor.LedgeHandling = true;
+            kinematicCharacterMotor.LedgeAndDenivelationHandling = true;
             kinematicCharacterMotor.InteractiveRigidbodyHandling = true;
-            kinematicCharacterMotor.SafeMovement = false;
+            //kinematicCharacterMotor.SafeMovement = false;
+            kinematicCharacterMotor.playerCharacter = true;
 
             HurtBoxGroup hurtBoxGroup = model.AddComponent<HurtBoxGroup>();
 
@@ -1212,7 +1214,7 @@ namespace DiggerPlugin {
                 }
             };
             ToTheStarsClassicDamage = DamageAPI.ReserveDamageType();
-            On.RoR2.HealthComponent.TakeDamage += (orig, self, damageInfo) =>
+            On.RoR2.HealthComponent.TakeDamageProcess += (orig, self, damageInfo) =>
             {
                 if (NetworkServer.active)
                 {
@@ -1224,7 +1226,7 @@ namespace DiggerPlugin {
                 orig(self, damageInfo);
             };
 
-            On.RoR2.GlobalEventManager.OnHitAll += (orig, self, damageInfo, hitObject) =>
+            On.RoR2.GlobalEventManager.OnHitAllProcess += (orig, self, damageInfo, hitObject) =>
             {
                 if (NetworkServer.active)
                 {

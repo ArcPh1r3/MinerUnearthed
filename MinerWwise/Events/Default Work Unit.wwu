@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{9CD5A75F-9380-4A5C-92E9-E3B838E2199B}" SchemaVersion="97">
+<WwiseDocument Type="WorkUnit" ID="{9CD5A75F-9380-4A5C-92E9-E3B838E2199B}" SchemaVersion="119">
 	<Events>
 		<WorkUnit Name="Default Work Unit" ID="{9CD5A75F-9380-4A5C-92E9-E3B838E2199B}" PersistMode="Standalone">
 			<ChildrenList>
@@ -96,7 +96,7 @@
 						<Action Name="" ID="{AA948245-712B-4615-B3FE-EB78619EE9E5}" ShortID="856731207">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="MinerSelect" ID="{74F8D09D-5AA6-45ED-9FC6-A1354D3D7A39}" WorkUnitID="{A609B82B-58F7-4374-88BA-87741E6EA674}"/>
+									<ObjectRef Name="MinerSelect" ID="{5C9982B0-747D-4F7E-8807-E894C28F7D07}" WorkUnitID="{A609B82B-58F7-4374-88BA-87741E6EA674}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

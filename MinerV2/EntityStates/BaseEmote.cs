@@ -14,7 +14,7 @@ namespace EntityStates.Digger
         public bool explosive;
 
         private bool hasExploded;
-        private uint activePlayID;
+        //private uint activePlayID;
         private Animator animator;
         private ChildLocator childLocator;
 
@@ -50,7 +50,8 @@ namespace EntityStates.Digger
             if (this.duration > 0) base.PlayAnimation("FullBody, Override", this.animString, "Emote.playbackRate", this.duration);
             else base.PlayAnimation("FullBody, Override", this.animString, "Emote.playbackRate", this.animDuration);
 
-            this.activePlayID = Util.PlaySound(soundString, base.gameObject);
+            //this.activePlayID = Util.PlaySound(soundString, base.gameObject);
+            Util.PlaySound(soundString, base.gameObject);
 
             CameraParamsOverrideRequest request = new CameraParamsOverrideRequest {
                 cameraParamsData = emoteCameraParams,
@@ -72,7 +73,7 @@ namespace EntityStates.Digger
             this.animator.SetLayerWeight(animator.GetLayerIndex("AimYaw"), 1);
 
             base.PlayAnimation("FullBody, Override", "BufferEmpty");
-            if (this.activePlayID != 0) AkSoundEngine.StopPlayingID(this.activePlayID);
+            //if (this.activePlayID != 0) AkSoundEngine.StopPlayingID(this.activePlayID);
 
             this.childLocator.FindChild("PickL").localScale = Vector3.one;
             this.childLocator.FindChild("PickR").localScale = Vector3.one;

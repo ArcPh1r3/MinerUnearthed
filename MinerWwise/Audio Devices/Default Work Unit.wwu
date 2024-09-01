@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{0C6B676F-D737-4E8A-9900-7679A351B00A}" SchemaVersion="97">
+<WwiseDocument Type="WorkUnit" ID="{0C6B676F-D737-4E8A-9900-7679A351B00A}" SchemaVersion="119">
 	<AudioDevices>
 		<WorkUnit Name="Default Work Unit" ID="{0C6B676F-D737-4E8A-9900-7679A351B00A}" PersistMode="Standalone">
 			<ChildrenList>
