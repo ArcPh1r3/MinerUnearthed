@@ -1,3 +1,7 @@
+`1.9.14`
+
+- Set KMotor playerCharacter flag to true.
+
 `1.9.13`
 
 - DLC2 fix.
