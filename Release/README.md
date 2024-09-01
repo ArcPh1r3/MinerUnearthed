@@ -62,3 +62,4 @@ JunJun_W - Chinese Translation
 Damglador - Ukrainian Translation  
 Donitodorito - Portuguese Translation
 Juhnter - Spanish Translation
+StyleMyk - French Translation

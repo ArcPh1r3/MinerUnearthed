@@ -1,3 +1,8 @@
+`1.9.15`
+
+- Added FR TL (Thanks StylMyk!)
+- Updated PT-BR TL.
+
 `1.9.14`
 
 - Set KMotor playerCharacter flag to true.
