@@ -1,3 +1,8 @@
+`1.9.16`
+
+- Recompiled for latest update.
+- Updated DE translation.
+
 `1.9.15`
 
 - Added FR TL (Thanks StylMyk!)

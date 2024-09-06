@@ -12,10 +12,10 @@
 	"KEYWORD_CLEAVING" : "<style=cKeywordName>Zerspalten</style><style=cSub>wirkt einen Debuff, welcher die <style=cIsDamage>Rüstung</style> um <style=cIsHealth>3 pro Stapel</style>.</style>",
 	
 	"MINER_PRIMARY_GOUGE_NAME" : "Hacken",
-	"MINER_PRIMARY_GOUGE_DESCRIPTION" : "<style=cIsUtility>Agile.</style> Schwinge mit deinen Hacken wild auf Gegner in der Nähe, füge ihnen <style=cIsDamage>270% Schaden</style> zu und <style=cIsHealth>zerspalte</style> ihre Rüstung.",
+	"MINER_PRIMARY_GOUGE_DESCRIPTION" : "<style=cIsUtility>Flink.</style> Schwinge mit deinen Hacken wild auf Gegner in der Nähe, füge ihnen <style=cIsDamage>270% Schaden</style> zu und <style=cIsHealth>zerspalte</style> ihre Rüstung.",
 	
 	"MINER_PRIMARY_CRUSH_NAME" : "Zermalmen",
-	"MINER_PRIMARY_CRUSH_DESCRIPTION" : "<style=cIsUtility>Agile.</style> Zerschmettere Gegner in der Nähe und füge ihnen <style=cIsDamage>360% Schaden</style> zu. <style=cIsUtility>Reichweite erhöht sich mit deiner Angriffsgeschwindigkeit</style>.",
+	"MINER_PRIMARY_CRUSH_DESCRIPTION" : "<style=cIsUtility>Flink.</style> Zerschmettere Gegner in der Nähe und füge ihnen <style=cIsDamage>360% Schaden</style> zu. <style=cIsUtility>Reichweite erhöht sich mit deiner Angriffsgeschwindigkeit</style>.",
 	
 	"MINER_SECONDARY_CHARGE_NAME" : "Bohrer",
 	"MINER_SECONDARY_CHARGE_DESCRIPTION" : "Lade den Bohrer auf und ramme Gegner um bei ihnen <style=cIsDamage>6x180% Schaden</style> anzurichten. <style=cIsUtility>Du kannst währenddessen nicht getroffen werden.</style>",
