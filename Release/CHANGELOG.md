@@ -1,3 +1,7 @@
+`1.9.17`
+
+- Fixed nullrefs related to temporary overlays.
+
 `1.9.16`
 
 - Recompiled for latest update.
