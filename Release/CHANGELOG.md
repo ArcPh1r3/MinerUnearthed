@@ -1,6 +1,10 @@
-`1.9.18`
+`1.9.19`
 
 - Lang fix
+
+`1.9.18`
+
+- added Korean (thanks Dice!)
 
 `1.9.17`
 
