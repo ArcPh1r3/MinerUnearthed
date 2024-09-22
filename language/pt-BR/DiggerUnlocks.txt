@@ -53,3 +53,4 @@
 	"MINER_BLACKSMITHUNLOCKABLE_UNLOCKABLE_NAME" : "Minerador: Afiado",
 	"MINER_BLACKSMITHUNLOCKABLE_ACHIEVEMENT_DESC" : "Como Minerador, encontre uma ferramenta de forja no planeta."
 	}
+}
