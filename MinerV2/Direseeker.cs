@@ -117,6 +117,11 @@ namespace DiggerPlugin {
             fireballPrefab = PrefabAPI.InstantiateClone(LegacyResourcesAPI.Load<GameObject>("Prefabs/Projectiles/ArchWispCannon"), "DireseekerFireball", true);
             fireballGroundPrefab = PrefabAPI.InstantiateClone(LegacyResourcesAPI.Load<GameObject>("Prefabs/Projectiles/ArchWispGroundCannon"), "DireseekerGroundFireball", true);
 
+            var fd = fireballPrefab.GetComponent<ProjectileDamage>();
+            fd.damageType.damageSource = DamageSource.Primary;
+            var fgd = fireballGroundPrefab.GetComponent<ProjectileDamage>();
+            fgd.damageType.damageSource = DamageSource.Primary;
+
             var controller = fireballPrefab.GetComponent<ProjectileController>();
             controller.ghostPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/Projectiles/LemurianBigFireball").GetComponent<ProjectileController>().ghostPrefab;
             controller.startSound = "Play_lemurianBruiser_m1_shoot";

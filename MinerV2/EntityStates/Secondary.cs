@@ -212,6 +212,7 @@ namespace EntityStates.Digger
                     damageType = DamageType.Generic,
                     attackerFiltering = AttackerFiltering.NeverHitSelf,
                 };
+                blastAttack.damageType.damageSource = DamageSource.Secondary;
                 blastAttack.teamIndex = TeamComponent.GetObjectTeam(blastAttack.attacker);
 
                 effectData = new EffectData();

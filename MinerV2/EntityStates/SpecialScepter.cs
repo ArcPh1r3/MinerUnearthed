@@ -123,6 +123,7 @@ namespace EntityStates.Digger
                 blastAttack.teamIndex = TeamComponent.GetObjectTeam(blastAttack.attacker);
                 blastAttack.damageType = DamageType.PercentIgniteOnHit;
                 blastAttack.attackerFiltering = AttackerFiltering.NeverHitSelf;
+                blastAttack.damageType.damageSource = DamageSource.Special;
                 blastAttack.Fire();
 
                 EffectData effectData = new EffectData();
@@ -193,6 +194,7 @@ namespace EntityStates.Digger
                         smartCollision = true,
                         maxDistance = 300f
                     };
+                    bulletAttack.damageType.damageSource = DamageSource.Special;
 
                     for (int j = 0; j < 3; j++)
                     {

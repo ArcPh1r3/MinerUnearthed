@@ -39,7 +39,7 @@ namespace DiggerPlugin
     [BepInDependency("com.Skell.GoldenCoastPlus", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.TeamMoonstorm.Starstorm2", BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
-    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.17")]
+    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.20")]
 
     public class DiggerPlugin : BaseUnityPlugin
     {
@@ -1261,6 +1261,7 @@ namespace DiggerPlugin
                                 damageType = damageInfo.damageType,
                                 bonusForce = 2000f * Vector3.down
                             };
+                            blastAttack.damageType.damageSource = DamageSource.Special;
                             blastAttack.Fire();
                         }
                     }

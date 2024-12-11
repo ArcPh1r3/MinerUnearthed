@@ -56,6 +56,7 @@ namespace EntityStates.Digger
                 blastAttack.teamIndex = TeamComponent.GetObjectTeam(blastAttack.attacker);
                 blastAttack.damageType = DamageType.Stun1s;
                 blastAttack.attackerFiltering = AttackerFiltering.NeverHitSelf;
+                blastAttack.damageType.damageSource = DamageSource.Utility;
                 BlastAttack.Result result = blastAttack.Fire();
 
                 EffectData effectData = new EffectData();

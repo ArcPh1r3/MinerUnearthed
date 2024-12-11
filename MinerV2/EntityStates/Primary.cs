@@ -60,6 +60,7 @@ namespace EntityStates.Digger
             this.attack.impactSound = DiggerPlugin.Assets.pickHitEventDef.index;
             this.attack.hitBoxGroup = hitBoxGroup;
             this.attack.isCrit = base.RollCrit();
+            this.attack.damageType.damageSource = DamageSource.Primary;
         }
 
         public override void OnExit()

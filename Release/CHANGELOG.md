@@ -1,3 +1,8 @@
+`1.9.20`
+
+- Fixed for latest update.
+	- Some features may be broken until DamageAPI updates.
+
 `1.9.19`
 
 - Lang fix

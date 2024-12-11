@@ -73,6 +73,7 @@ namespace EntityStates.Digger
                     smartCollision = true,
                     maxDistance = 300f
                 };
+                bulletAttack.damageType.damageSource = DamageSource.Special;
 
                 for (int j = 0; j < 3; j++)
                 {

@@ -79,6 +79,7 @@ namespace EntityStates.Digger
             this.attack.hitBoxGroup = hitBoxGroup;
             this.attack.isCrit = base.RollCrit();
             this.attack.impactSound = DiggerPlugin.Assets.pickHitEventDef.index;
+            this.attack.damageType.damageSource = DamageSource.Primary;
             if (this.isSlash) this.attack.impactSound = LegacyResourcesAPI.Load<NetworkSoundEventDef>("NetworkSoundEventDefs/nseMercSwordImpact").index;
         }
 
