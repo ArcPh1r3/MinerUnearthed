@@ -1,3 +1,7 @@
+`1.9.21`
+- fixed infinite loop on special blast
+- widened bullets on alt special why not
+
 `1.9.20`
 
 - Fixed for latest update.

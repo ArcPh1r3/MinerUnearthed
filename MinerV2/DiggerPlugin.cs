@@ -39,7 +39,7 @@ namespace DiggerPlugin
     [BepInDependency("com.Skell.GoldenCoastPlus", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.TeamMoonstorm.Starstorm2", BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
-    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.20")]
+    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.21")]
 
     public class DiggerPlugin : BaseUnityPlugin
     {
@@ -60,9 +60,6 @@ namespace DiggerPlugin
         public static GameObject characterDisplay;
 
         public GameObject doppelganger;
-
-        public static DamageAPI.ModdedDamageType ToTheStarsClassicDamage;
-        public static GameObject ToTheStarsClassicEffectPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/OmniEffect/OmniExplosionVFXQuick");
 
         public static DamageAPI.ModdedDamageType CleaveDamage;
 
@@ -1195,79 +1192,26 @@ namespace DiggerPlugin
         private void SetupDamageTypes()
         {
             CleaveDamage = DamageAPI.ReserveDamageType();
-            On.RoR2.GlobalEventManager.OnHitEnemy += (orig, self, damageInfo, victim) =>
+            On.RoR2.GlobalEventManager.OnHitEnemy += GlobalEventManager_OnHitEnemy;
+        }
+
+        private void GlobalEventManager_OnHitEnemy(On.RoR2.GlobalEventManager.orig_OnHitEnemy orig, GlobalEventManager self, DamageInfo damageInfo, GameObject victim)
+        {
+            orig(self, damageInfo, victim);
+            if (NetworkServer.active)
             {
-                orig(self, damageInfo, victim);
-                if (NetworkServer.active)
+                if (!damageInfo.rejected && damageInfo.procCoefficient > 0f)
                 {
-                    if (!damageInfo.rejected && damageInfo.procCoefficient > 0f)
+                    CharacterBody victimBody = victim.GetComponent<CharacterBody>();
+                    if (victimBody)
                     {
-                        CharacterBody victimBody = victim.GetComponent<CharacterBody>();
-                        if (victimBody)
+                        if (damageInfo.HasModdedDamageType(CleaveDamage))
                         {
-                            if (damageInfo.HasModdedDamageType(CleaveDamage))
-                            {
-                                victimBody.AddTimedBuff(Buffs.cleaveBuff, 2.5f * damageInfo.procCoefficient);
-                            }
+                            victimBody.AddTimedBuff(Buffs.cleaveBuff, 2.5f * damageInfo.procCoefficient);
                         }
                     }
                 }
-            };
-            ToTheStarsClassicDamage = DamageAPI.ReserveDamageType();
-            On.RoR2.HealthComponent.TakeDamageProcess += (orig, self, damageInfo) =>
-            {
-                if (NetworkServer.active)
-                {
-                    if (damageInfo.HasModdedDamageType(ToTheStarsClassicDamage))
-                    {
-                        damageInfo.rejected = true;
-                    }
-                }
-                orig(self, damageInfo);
-            };
-
-            On.RoR2.GlobalEventManager.OnHitAllProcess += (orig, self, damageInfo, hitObject) =>
-            {
-                if (NetworkServer.active)
-                {
-                    if (damageInfo.HasModdedDamageType(ToTheStarsClassicDamage))
-                    {
-                        damageInfo.rejected = true;
-                        damageInfo.RemoveModdedDamageType(ToTheStarsClassicDamage); //Don't let this chain.
-
-                        //Create Explosion
-                        if (damageInfo.attacker)
-                        {
-                            float blastRadius = 6f;
-                            EffectManager.SpawnEffect(ToTheStarsClassicEffectPrefab, new EffectData
-                            {
-                                origin = damageInfo.position,
-                                scale = blastRadius
-                            }, true);
-                            BlastAttack blastAttack = new BlastAttack
-                            {
-                                position = damageInfo.position,
-                                baseDamage = damageInfo.damage,
-                                baseForce = 0f,
-                                radius = blastRadius,
-                                attacker = damageInfo.attacker,
-                                inflictor = damageInfo.attacker,
-                                teamIndex = TeamComponent.GetObjectTeam(damageInfo.attacker),
-                                crit = damageInfo.crit,
-                                procChainMask = damageInfo.procChainMask,
-                                procCoefficient = damageInfo.procCoefficient,
-                                damageColorIndex = damageInfo.damageColorIndex,
-                                falloffModel = BlastAttack.FalloffModel.None,
-                                damageType = damageInfo.damageType,
-                                bonusForce = 2000f * Vector3.down
-                            };
-                            blastAttack.damageType.damageSource = DamageSource.Special;
-                            blastAttack.Fire();
-                        }
-                    }
-                }
-                orig(self, damageInfo, hitObject);
-            };
+            }
         }
 
         public static void FixSkillName(SkillDef skillDef)

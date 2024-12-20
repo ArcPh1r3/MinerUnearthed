@@ -59,7 +59,7 @@ namespace EntityStates.Digger
                     aimVector = aimer,
                     minSpread = 0f,
                     maxSpread = base.characterBody.spreadBloomAngle,
-                    radius = 0.5f,  //was 0.35
+                    radius = 0.7f,
                     bulletCount = 1U,
                     procCoefficient = .7f,
                     damage = base.characterBody.damage * ToTheStars.damageCoefficient,

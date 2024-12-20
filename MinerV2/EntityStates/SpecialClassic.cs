@@ -3,6 +3,7 @@ using RoR2;
 using UnityEngine;
 using KinematicCharacterController;
 using R2API;
+using System;
 
 namespace EntityStates.Digger
 {
@@ -15,6 +16,7 @@ namespace EntityStates.Digger
         public GameObject tracerEffectPrefab = LegacyResourcesAPI.Load<GameObject>("prefabs/effects/tracers/tracerembers");
         public GameObject smokeEffectPrefab = LegacyResourcesAPI.Load<GameObject>("prefabs/effects/muzzleflashes/muzzleflashLoader");
         public GameObject flashEffectPrefab = LegacyResourcesAPI.Load<GameObject>("prefabs/effects/muzzleflashes/muzzleflashfire");
+        public GameObject ToTheStarsClassicEffectPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/OmniEffect/OmniExplosionVFXQuick");
 
         private Quaternion major = Quaternion.FromToRotation(Vector3.forward, Vector3.down);
 
@@ -70,9 +72,10 @@ namespace EntityStates.Digger
                     HitEffectNormal = false,
                     smartCollision = true,
                     maxDistance = 300f,
+                    damageType = DamageTypeCombo.GenericSpecial,
+                    hitCallback = blastHit
                     //stopperMask = LayerIndex.world.collisionMask,
                 };
-                bulletAttack.AddModdedDamageType(DiggerPlugin.DiggerPlugin.ToTheStarsClassicDamage);
 
                 FireStar(bulletAttack, aimRay.direction);
 
@@ -94,6 +97,42 @@ namespace EntityStates.Digger
             base.PlayAnimation("FullBody, Override", "ToTheStarsEnd");
 
             base.OnExit();
+        }
+
+        private bool blastHit(BulletAttack bulletAttack, ref BulletAttack.BulletHit hitInfo)
+        {
+            float blastRadius = 6f;
+            EffectManager.SpawnEffect(ToTheStarsClassicEffectPrefab, new EffectData
+            {
+                origin = hitInfo.point,
+                scale = blastRadius
+            }, true);
+            BlastAttack blastAttack = new BlastAttack
+            {
+                position = hitInfo.point,
+                baseDamage = bulletAttack.damage,
+                baseForce = 0f,
+                radius = blastRadius,
+                attacker = gameObject,
+                inflictor = gameObject,
+                teamIndex = TeamComponent.GetObjectTeam(gameObject),
+                crit = bulletAttack.isCrit,
+                procChainMask = bulletAttack.procChainMask,
+                procCoefficient = bulletAttack.procCoefficient,
+                damageColorIndex = bulletAttack.damageColorIndex,
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = bulletAttack.damageType,
+                bonusForce = 2000f * Vector3.down
+            };
+            blastAttack.damageType.damageSource = DamageSource.Special;
+            blastAttack.Fire();
+
+            bool result = false;
+            if (hitInfo.collider)
+            {
+                result = ((1 << hitInfo.collider.gameObject.layer & bulletAttack.stopperMask) == 0);
+            }
+            return result;
         }
 
         public virtual void FireStar(BulletAttack bulletAttack, Vector3 forwardDirection)

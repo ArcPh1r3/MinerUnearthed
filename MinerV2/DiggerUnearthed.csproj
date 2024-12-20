@@ -398,12 +398,8 @@
     </Reference>
   </ItemGroup>
 
-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-    <Exec Command="if &quot;$(Username)&quot; == &quot;Erikbir&quot; copy &quot;$(ProjectDir)\..\..\MinerUnearthed\MinerUnityProject\AssetBundles\digger&quot; &quot;$(ProjectDir)\..\Release\plugins\EnforcerGang-DiggerUnearthed\AssetBundles&quot;" />
-  </Target>
-
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="if &quot;$(Username)&quot; == &quot;Erikbir&quot; copy &quot;$(TargetPath)&quot; &quot;C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2\r2modman\BepInEx\plugins\EnforcerGang-MinerUnearthed\EnforcerGang-DiggerUnearthed&quot;&#xD;&#xA;if &quot;$(Username)&quot; == &quot;Erikbir&quot; copy &quot;$(TargetPath)&quot; &quot;$(ProjectDir)\..\Release\plugins\EnforcerGang-DiggerUnearthed&quot;" />
+    <Exec Command="if &quot;$(Username)&quot; == &quot;Erikbir&quot; copy &quot;$(TargetPath)&quot; &quot;$(ProjectDir)\..\Release\plugins\EnforcerGang-DiggerUnearthed&quot;&#xD;&#xA;if &quot;$(Username)&quot; == &quot;Erikbir&quot; Xcopy /E /I /Y &quot;$(ProjectDir)..\Release\plugins&quot; &quot;E:\r2Profiles\Blinx Returns\BepInEx\plugins\EnforcerGang-MinerUnearthed&quot;" />
   </Target>
 
 </Project>
