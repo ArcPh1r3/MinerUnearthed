@@ -5,6 +5,8 @@ using RoR2;
 using R2API.Utils;
 using System.Collections.Generic;
 using System.Linq;
+using Modules;
+using UnityEngine.AddressableAssets;
 
 namespace DiggerPlugin
 {
@@ -39,9 +41,10 @@ namespace DiggerPlugin
             ModelSkinController skinController = model.AddComponent<ModelSkinController>();
             ChildLocator childLocator = model.GetComponent<ChildLocator>();
 
-            SkinnedMeshRenderer mainRenderer = Reflection.GetFieldValue<SkinnedMeshRenderer>(characterModel, "mainSkinnedMeshRenderer");
+            SkinnedMeshRenderer mainRenderer = characterModel.mainSkinnedMeshRenderer;
 
             GameObject diamondPickL = childLocator.FindChild("DiamondPickL").gameObject;
+
             GameObject diamondPickR = childLocator.FindChild("DiamondPickR").gameObject;
 
             GameObject[] allObjects = new GameObject[]
@@ -49,7 +52,6 @@ namespace DiggerPlugin
                 diamondPickL,
                 diamondPickR
             };
-
             LoadoutAPI.SkinDefInfo skinDefInfo = default(LoadoutAPI.SkinDefInfo);
             skinDefInfo.BaseSkins = Array.Empty<SkinDef>();
             skinDefInfo.MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0];
@@ -57,7 +59,7 @@ namespace DiggerPlugin
 
             skinDefInfo.GameObjectActivations = getActivations(allObjects);
 
-            skinDefInfo.Icon = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/CommandoBody").GetComponentInChildren<ModelSkinController>().skins[0].icon;
+            skinDefInfo.Icon = Addressables.LoadAssetAsync<SkinDef>(RoR2BepInExPack.GameAssetPaths.RoR2_Base_Commando.skinCommandoDefault_asset).WaitForCompletion().icon;
             skinDefInfo.MeshReplacements = new SkinDef.MeshReplacement[]
             {
                 new SkinDef.MeshReplacement
@@ -68,21 +70,21 @@ namespace DiggerPlugin
             };
             skinDefInfo.Name = "MINERBODY_DEFAULT_SKIN_NAME";
             skinDefInfo.NameToken = "MINERBODY_DEFAULT_SKIN_NAME";
+            Debug.LogWarning("uh3");
             skinDefInfo.RendererInfos = characterModel.baseRendererInfos;
+            Debug.LogWarning("uh4");
             skinDefInfo.RootObject = model;
-
+            
             CharacterModel.RendererInfo[] rendererInfos = skinDefInfo.RendererInfos;
             CharacterModel.RendererInfo[] array = new CharacterModel.RendererInfo[rendererInfos.Length];
             rendererInfos.CopyTo(array, 0);
 
-            Material commandoMat = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/CommandoBody").GetComponentInChildren<CharacterModel>().baseRendererInfos[0].defaultMaterial;
-
             //clone commando material for that spicy hopoo shader
-            Material material = array[0].defaultMaterial;
+            Material material = new Material(Assets.hotpoo);
 
             if (material)
             {
-                material = UnityEngine.Object.Instantiate<Material>(commandoMat);
+                material = new Material(Assets.hotpoo);
                 material.SetColor("_Color", Color.white);
                 material.SetTexture("_MainTex", Assets.mainAssetBundle.LoadAsset<Material>("matMiner").GetTexture("_MainTex"));
                 material.SetColor("_EmColor", new Color(244f / 255f, 243f / 255f, 183f / 255f));
@@ -99,7 +101,7 @@ namespace DiggerPlugin
 
             if (material)
             {
-                material = UnityEngine.Object.Instantiate<Material>(commandoMat);
+                material = new Material(Assets.hotpoo);
                 material.SetColor("_Color", Color.white);
                 material.SetTexture("_MainTex", Assets.mainAssetBundle.LoadAsset<Material>("matDiamondPick").GetTexture("_MainTex"));
                 material.SetColor("_EmColor", Color.white);
@@ -113,7 +115,7 @@ namespace DiggerPlugin
 
             if (material)
             {
-                material = UnityEngine.Object.Instantiate<Material>(commandoMat);
+                material = new Material(Assets.hotpoo);
                 material.SetColor("_Color", Color.white);
                 material.SetTexture("_MainTex", Assets.mainAssetBundle.LoadAsset<Material>("matDiamondPick").GetTexture("_MainTex"));
                 material.SetColor("_EmColor", Color.white);
@@ -353,7 +355,7 @@ namespace DiggerPlugin
             ironSkinDefInfo.MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0];
             ironSkinDefInfo.ProjectileGhostReplacements = new SkinDef.ProjectileGhostReplacement[0];
             ironSkinDefInfo.GameObjectActivations = getActivations(allObjects);
-            ironSkinDefInfo.Icon = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/HuntressBody").GetComponentInChildren<ModelSkinController>().skins[1].icon;
+            ironSkinDefInfo.Icon = Addressables.LoadAssetAsync<SkinDef>(RoR2BepInExPack.GameAssetPaths.RoR2_Base_Huntress.skinHuntressAlt_asset).WaitForCompletion().icon;
             ironSkinDefInfo.MeshReplacements = new SkinDef.MeshReplacement[]
             {
                 new SkinDef.MeshReplacement
@@ -393,7 +395,7 @@ namespace DiggerPlugin
             goldSkinDefInfo.MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0];
             goldSkinDefInfo.ProjectileGhostReplacements = new SkinDef.ProjectileGhostReplacement[0];
             goldSkinDefInfo.GameObjectActivations = getActivations(allObjects);
-            goldSkinDefInfo.Icon = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/CommandoBody").GetComponentInChildren<ModelSkinController>().skins[1].icon;
+            goldSkinDefInfo.Icon = Addressables.LoadAssetAsync<SkinDef>(RoR2BepInExPack.GameAssetPaths.RoR2_Base_Commando.skinCommandoAlt_asset).WaitForCompletion().icon;
             goldSkinDefInfo.MeshReplacements = new SkinDef.MeshReplacement[]
             {
                 new SkinDef.MeshReplacement
@@ -434,7 +436,7 @@ namespace DiggerPlugin
             diamondSkinDefInfo.MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0];
             diamondSkinDefInfo.ProjectileGhostReplacements = new SkinDef.ProjectileGhostReplacement[0];
             diamondSkinDefInfo.GameObjectActivations = getActivations(allObjects);
-            diamondSkinDefInfo.Icon = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/MercBody").GetComponentInChildren<ModelSkinController>().skins[0].icon;
+            diamondSkinDefInfo.Icon = Addressables.LoadAssetAsync<SkinDef>(RoR2BepInExPack.GameAssetPaths.RoR2_Base_Merc.skinMercDefault_asset).WaitForCompletion().icon;
             diamondSkinDefInfo.MeshReplacements = new SkinDef.MeshReplacement[]
             {
                 new SkinDef.MeshReplacement
@@ -518,7 +520,7 @@ namespace DiggerPlugin
             steveSkinDefInfo.MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0];
             steveSkinDefInfo.ProjectileGhostReplacements = new SkinDef.ProjectileGhostReplacement[0];
             steveSkinDefInfo.GameObjectActivations = getActivations(allObjects, diamondPickL, diamondPickR);
-            steveSkinDefInfo.Icon = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/CommandoBody").GetComponentInChildren<ModelSkinController>().skins[0].icon;
+            steveSkinDefInfo.Icon = Addressables.LoadAssetAsync<SkinDef>(RoR2BepInExPack.GameAssetPaths.RoR2_Base_Commando.skinCommandoDefault_asset).WaitForCompletion().icon;
             steveSkinDefInfo.MeshReplacements = new SkinDef.MeshReplacement[]
             {
                 new SkinDef.MeshReplacement
@@ -576,6 +578,7 @@ namespace DiggerPlugin
             }
 
             skinController.skins = skinDefs.ToArray();
+            DiggerPlugin.characterDisplay.AddComponent<ModelSkinController>().skins = skinController.skins;
         }
     }
 }

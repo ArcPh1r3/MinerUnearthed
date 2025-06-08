@@ -204,7 +204,7 @@ namespace DiggerPlugin {
 
             if (DiggerPlugin.fatAcrid.Value) 
                 PerroGrande();
-
+            
             CreateProjectiles();
 
             //skills and states

@@ -39,7 +39,7 @@ namespace DiggerPlugin
     [BepInDependency("com.Skell.GoldenCoastPlus", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.TeamMoonstorm.Starstorm2", BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
-    [BepInPlugin(MODUID, "DiggerUnearthed", "1.9.21")]
+    [BepInPlugin(MODUID, "DiggerUnearthed", "1.10.0")]
 
     public class DiggerPlugin : BaseUnityPlugin
     {
@@ -141,7 +141,7 @@ namespace DiggerPlugin
 
             CreateDoppelganger();
 
-            Direseeker.CreateDireseeker();
+            //Direseeker.CreateDireseeker();
 
             ItemDisplays.InitializeItemDisplays();
 
@@ -266,21 +266,21 @@ namespace DiggerPlugin
                                        "Style Rank", 
                                        true, 
                                        "Enables a style ranking system taken from Devil May Cry (only if Aatrox is installed as well)");
-            enableDireseeker =
-                base.Config.Bind<bool>("01 - General Settings", 
-                                       "Enable Direseeker", 
-                                       false, 
-                                       "Enables the new boss");
-            enableDireseekerSurvivor = 
-                base.Config.Bind<bool>("01 - General Settings",
-                                       "Direseeker Survivor", 
-                                       false,
-                                       "Enables the new boss as a survivor?");
-            fatAcrid = 
-                base.Config.Bind<bool>("01 - General Settings",
-                                       "Perro Grande", 
-                                       false, 
-                                       "Enables fat Acrid as a lategame scav-tier boss");
+            //enableDireseeker =
+            //    base.Config.Bind<bool>("01 - General Settings", 
+            //                           "Enable Direseeker", 
+            //                           false, 
+            //                           "Enables the new boss");
+            //enableDireseekerSurvivor = 
+            //    base.Config.Bind<bool>("01 - General Settings",
+            //                           "Direseeker Survivor", 
+            //                           false,
+            //                           "Enables the new boss as a survivor?");
+            //fatAcrid = 
+            //    base.Config.Bind<bool>("01 - General Settings",
+            //                           "Perro Grande", 
+            //                           false, 
+            //                           "Enables fat Acrid as a lategame scav-tier boss");
 
             restKeybind = 
                 base.Config.Bind<KeyCode>("02 - Keybinds", 
@@ -429,80 +429,13 @@ namespace DiggerPlugin
 
         private static void CreateDisplayPrefab()
         {
-            //spaghetti incoming
-            GameObject tempDisplay = PrefabAPI.InstantiateClone(LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/CommandoBody"), "MinerDisplay");
-
             GameObject model = CreateModel(1);
-
-            GameObject gameObject = new GameObject("ModelBase");
-            gameObject.transform.parent = tempDisplay.transform;
-            gameObject.transform.localPosition = new Vector3(0f, -0.9f, 0f);
-            gameObject.transform.localRotation = Quaternion.identity;
-            gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
-
-            GameObject gameObject2 = new GameObject("CameraPivot");
-            gameObject2.transform.parent = gameObject.transform;
-            gameObject2.transform.localPosition = new Vector3(0f, 1.6f, 0f);
-            gameObject2.transform.localRotation = Quaternion.identity;
-            gameObject2.transform.localScale = Vector3.one;
-
-            GameObject gameObject3 = new GameObject("AimOrigin");
-            gameObject3.transform.parent = gameObject.transform;
-            gameObject3.transform.localPosition = new Vector3(0f, 1.8f, 0f);
-            gameObject3.transform.localRotation = Quaternion.identity;
-            gameObject3.transform.localScale = Vector3.one;
-
-            Transform transform = model.transform;
-            transform.parent = gameObject.transform;
-            transform.localPosition = Vector3.zero;
-            transform.localRotation = Quaternion.identity;
-
-            ModelLocator modelLocator = tempDisplay.GetComponent<ModelLocator>();
-            modelLocator.modelTransform = transform;
-            modelLocator.modelBaseTransform = gameObject.transform;
 
             ChildLocator childLocator = model.GetComponent<ChildLocator>();
 
             CharacterModel characterModel = model.AddComponent<CharacterModel>();
-            characterModel.body = null;
-            characterModel.baseRendererInfos = new CharacterModel.RendererInfo[]
-            {
-                new CharacterModel.RendererInfo
-                {
-                    defaultMaterial = model.GetComponentInChildren<SkinnedMeshRenderer>().material.SetHotpooMaterial(),
-                    renderer = model.GetComponentInChildren<SkinnedMeshRenderer>(),
-                    defaultShadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On,
-                    ignoreOverlays = false
-                },
-                new CharacterModel.RendererInfo
-                {
-                    defaultMaterial = childLocator.FindChild("DiamondPickL").GetComponent<MeshRenderer>().material.SetHotpooMaterial(),
-                    renderer = childLocator.FindChild("DiamondPickL").GetComponent<MeshRenderer>(),
-                    defaultShadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On,
-                    ignoreOverlays = false
-                },
-                new CharacterModel.RendererInfo
-                {
-                    defaultMaterial = childLocator.FindChild("DiamondPickR").GetComponent<MeshRenderer>().material.SetHotpooMaterial(),
-                    renderer = childLocator.FindChild("DiamondPickR").GetComponent<MeshRenderer>(),
-                    defaultShadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On,
-                    ignoreOverlays = false
-                },
-                new CharacterModel.RendererInfo
-                {
-                    defaultMaterial = childLocator.FindChild("JokeC4").GetComponentInChildren<MeshRenderer>().material.SetHotpooMaterial(),
-                    renderer = childLocator.FindChild("JokeC4").GetComponentInChildren<MeshRenderer>(),
-                    defaultShadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On,
-                    ignoreOverlays = false
-                }
-            };
-            characterModel.autoPopulateLightInfos = true;
-            characterModel.invisibilityCount = 0;
-            characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();
 
-            characterModel.SetFieldValue("mainSkinnedMeshRenderer", characterModel.baseRendererInfos[0].renderer.gameObject.GetComponent<SkinnedMeshRenderer>());
-
-            characterDisplay = tempDisplay.GetComponent<ModelLocator>().modelBaseTransform.gameObject;
+            characterDisplay = model;
 
             characterDisplay.AddComponent<MenuSound>();
         }
@@ -667,7 +600,7 @@ namespace DiggerPlugin
             characterModel.invisibilityCount = 0;
             characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();
 
-            characterModel.SetFieldValue("mainSkinnedMeshRenderer", characterModel.baseRendererInfos[0].renderer.gameObject.GetComponent<SkinnedMeshRenderer>());
+            characterModel.mainSkinnedMeshRenderer = characterModel.baseRendererInfos[0].renderer as SkinnedMeshRenderer;
 
             TeamComponent teamComponent = null;
             if (characterBodyPrefab.GetComponent<TeamComponent>() != null) teamComponent = characterBodyPrefab.GetComponent<TeamComponent>();

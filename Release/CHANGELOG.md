@@ -1,3 +1,8 @@
+`1.10.0`
+- fixed for memop
+- disabled direseeker and perro grande configs for now, likely for a while. stay tuned for the actual direseeker mod
+- *base game sounds may be missing*
+
 `1.9.21`
 - fixed infinite loop on special blast
 - widened bullets on alt special why not

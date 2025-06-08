@@ -25,7 +25,9 @@ Sounds somewhat like Mercenary, but where Mercenary slips in and out, Miner rush
 Read Gnome's original mod page for more detailed descriptions. Gameplay is still the same for the most part  
 Or just play the game lol
 
-## Direseeker (Disabled by default)
+## Direseeker (Currently Disabled)
+Removed for now since memop update requires a bit more work for enemies. And by "for now" I mean likely for a *while* if not forever. keep an eye on the actual Direseeker mod when it updates
+
 Adds a custom boss, Direseeker, along with Miner. Disables itself if the standalone Direseeker mod is installed. The one included in this mod is basically Direseeker lite.
 
 Direseeker is a massive Elder Lemurian with currently a new extremely powerful fireball attack. It's roughly Imp Overlord tier and only spawns on Abyssal Depths.

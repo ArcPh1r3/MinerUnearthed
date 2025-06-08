@@ -1,16 +1,9 @@
-﻿using R2API;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Zio.FileSystems;
-using DiggerPlugin;
+﻿using System.Linq;
 
 namespace DiggerUnearthed.Module
 {
     public class LanguageTokens
     {
-        public static SubFileSystem fileSystem;
         internal static string languageRoot => System.IO.Path.Combine(LanguageTokens.assemblyDir, "language");
 
         internal static string assemblyDir

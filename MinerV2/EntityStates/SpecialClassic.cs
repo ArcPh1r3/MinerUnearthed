@@ -11,7 +11,7 @@ namespace EntityStates.Digger
     {
         public float baseDuration = 0.45f;
         public static float damageCoefficient = 3f;
-
+        
         private float duration;
         public GameObject tracerEffectPrefab = LegacyResourcesAPI.Load<GameObject>("prefabs/effects/tracers/tracerembers");
         public GameObject smokeEffectPrefab = LegacyResourcesAPI.Load<GameObject>("prefabs/effects/muzzleflashes/muzzleflashLoader");
