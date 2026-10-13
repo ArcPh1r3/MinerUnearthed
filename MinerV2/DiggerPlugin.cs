@@ -142,17 +142,16 @@ namespace DiggerPlugin
             CreateDoppelganger();
 
             //Direseeker.CreateDireseeker();
-
-            ItemDisplays.InitializeItemDisplays();
+            //todo dlc4 item displays
+            //ItemDisplays.InitializeItemDisplays();
 
             Hook();
 
             new Modules.ContentPacks().Initialize();
 
             //RoR2.RoR2Application.onLoad += LateSetup;
-            RoR2.ContentManagement.ContentManager.onContentPacksAssigned += LateSetup; ;
-
-            //RoR2.ContentManagement.ContentManager.onContentPacksAssigned += LateSetup;
+            //todo dlc4 item displays 
+            //RoR2.ContentManagement.ContentManager.onContentPacksAssigned += LateSetup; 
 
             AddStyle();
 

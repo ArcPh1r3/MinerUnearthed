@@ -1,3 +1,7 @@
+`1.10.1`
+- temp update for HC.
+- Item displays disabled for now
+
 `1.10.0`
 - fixed for memop
 - disabled direseeker and perro grande configs for now, likely for a while. stay tuned for the actual direseeker mod

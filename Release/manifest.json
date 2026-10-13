@@ -1,7 +1,7 @@
 {
 	"name": "MinerUnearthed",
 		"author": "EnforcerGang",
-    "version_number": "1.10.0",
+    "version_number": "1.10.1",
     "website_url": "https://github.com/ArcPh1r3/MinerUnearthed",
     "description": "Adds the Miner from Risk of Rain 1.",
     "dependencies": [
